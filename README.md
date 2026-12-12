@@ -1,8 +1,5 @@
 # AI-Powered Smart Warehouse Analytics & Inventory Optimization Using Machine Learning
-
 A machine learning-based demand forecasting system that predicts future product sales using historical sales patterns, product information, warehouse details, pricing, discounts, and calendar features.
-
----
 
 ## 1. Overview
 
