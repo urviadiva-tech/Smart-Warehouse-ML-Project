@@ -1,123 +1,150 @@
 # AI-Powered Smart Warehouse Analytics & Inventory Optimization Using Machine Learning
 
-A machine learning-based demand forecasting system that predicts future product sales using historical sales patterns, product information, warehouse details, pricing, availability, discounts, and calendar features.
+A machine learning-based demand forecasting system that predicts future product sales using historical sales patterns, product information, warehouse details, pricing, discounts, and calendar features.
 
-## Overview
+---
 
-Traditional warehouse inventory planning often relies on historical averages and manual decisions. This project uses Machine Learning to analyze historical warehouse sales data and predict future product demand.
+## 1. Overview
 
-The system uses a **Random Forest Regressor** to forecast sales demand and provides an interactive web application where users can enter product and warehouse information to generate predictions.
+Traditional warehouse inventory planning often relies on historical averages and manual decisions. This project uses Machine Learning to analyze historical warehouse sales data and forecast future product demand.
+
+The system uses a **Random Forest Regressor** to predict sales demand and provides an interactive web application where users can enter product and warehouse information to generate predictions.
 
 The project combines data analysis, feature engineering, machine learning, model explainability, and API development into an end-to-end application.
 
-## Features
+### Objectives
 
-- Historical sales analysis and exploratory data analysis.
-- Data cleaning and preprocessing.
-- Time-based and historical sales feature engineering.
-- Comparison of multiple regression algorithms.
-- Random Forest hyperparameter tuning.
-- Future-safe demand prediction using 30 input features.
-- Feature importance analysis.
-- SHAP-based model explainability.
-- FastAPI backend for prediction requests.
-- Interactive web-based frontend.
-- Model and encoder serialization using Joblib.
+1. Analyze historical product sales across warehouses.
+2. Identify patterns and trends affecting product demand.
+3. Engineer meaningful time-based and historical sales features.
+4. Compare multiple machine learning regression algorithms.
+5. Optimize the selected model using hyperparameter tuning.
+6. Predict future sales demand using a future-safe model.
+7. Explain model predictions using Feature Importance and SHAP.
+8. Develop an interactive application using FastAPI and HTML.
 
-## Dataset
+---
 
-**Dataset:** Rohlik Sales Forecasting Challenge v2 
-https://www.kaggle.com/competitions/rohlik-sales-forecasting-challenge-v2?utm_source=chatgpt.com
+## 2. Features
 
-The project uses three primary datasets:
+1. Historical sales analysis and exploratory data analysis.
+2. Data cleaning and preprocessing.
+3. Time-based and historical sales feature engineering.
+4. Comparison of multiple regression algorithms.
+5. Random Forest hyperparameter tuning.
+6. Future-safe demand prediction using 30 input features.
+7. Feature importance analysis.
+8. SHAP-based model explainability.
+9. Model and encoder serialization using Joblib.
+10. Interactive demand prediction through a web interface.
+11. FastAPI backend for model predictions.
+12. JSON-based experiment record containing model parameters and evaluation metrics.
+
+---
+
+## 3. Dataset
+
+**Dataset Source:** Rohlik Sales Forecasting Challenge (Kaggle).
+
+The project uses the following datasets:
 
 | Dataset | Description |
 |---|---|
 | `sales_train.csv` | Historical product sales records |
-| `inventory.csv` | Product and category information |
-| `calendar.csv` | Calendar, holiday, and warehouse-related information |
+| `sales_test.csv` | Records used for testing |
+| `inventory.csv` | Product and warehouse information |
+| `calendar.csv` | Calendar, holiday, and warehouse information |
+| `solution.csv` | Reference solution file |
+| `test_weights.csv` | Test evaluation weights |
 
-Additional dataset files include:
+### Dataset Summary
 
-- `sales_test.csv`
-- `solution.csv`
-- `test_weights.csv`
-
-### Dataset Information
-
-| Description | Value |
+| Description | Records |
 |---|---:|
-| Original Sales Training Rows | 4,007,419 |
-| Rows After Preprocessing | 4,007,367 |
-| Rows After Feature Engineering | 3,932,096 |
-| Inventory Records | 5,432 |
-| Calendar Records | 23,016 |
-| Number of Warehouses | 7 |
-| Sales Date Range | 2020-08-01 to 2024-06-02 |
+| Raw sales training data | 4,007,419 |
+| Rows after preprocessing | 4,007,367 |
+| Rows after feature engineering | 3,932,096 |
+| Inventory records | 5,432 |
+| Calendar records | 23,016 |
+| Warehouses used | 7 |
 
-## Features Used
+The dataset contains historical sales information from August 2020 to June 2024.
 
-The model uses 30 input features.
+---
 
-| Feature Category | Examples |
+## 4. Technologies Used
+
+| Technology | Purpose |
 |---|---|
-| Product Information | Product ID, unique ID |
-| Warehouse Information | Warehouse |
-| Historical Sales | `sales_lag_1`, `sales_lag_7`, `sales_lag_14` |
-| Rolling Statistics | `rolling_mean_7`, `rolling_mean_14` |
-| Calendar Features | Year, month, day, week of year |
-| Pricing | Selling price |
-| Availability | Product availability |
-| Discounts | Discount-related features |
-| Product Categories | L1, L2, L3, L4 categories |
-| Holiday Information | Holiday and calendar features |
+| Python | Programming language |
+| Pandas | Data manipulation and analysis |
+| NumPy | Numerical operations |
+| Matplotlib | Data visualization |
+| Seaborn | Statistical visualization |
+| Scikit-learn | Machine learning algorithms and evaluation |
+| SHAP | Model explainability |
+| Joblib | Saving trained models and encoders |
+| FastAPI | Backend API development |
+| Uvicorn | Running the FastAPI application |
+| HTML, CSS, JavaScript | Frontend development |
+| Kaggle | Dataset and notebook environment |
+| GitHub | Project version control and hosting |
 
-**Target Variable:** `sales`
+---
 
-## Project Workflow
+## 5. Project Workflow
 
-1. Dataset collection and understanding.
-2. Data preprocessing and cleaning.
-3. Exploratory Data Analysis (EDA).
-4. Feature engineering.
-5. Chronological train-test splitting.
-6. Machine Learning model development.
-7. Model comparison.
-8. Hyperparameter tuning.
-9. Future-safe model development.
-10. Model evaluation.
-11. Feature importance and SHAP analysis.
-12. Model serialization.
-13. FastAPI backend development.
-14. Frontend integration.
+The project follows these major stages:
 
-## Machine Learning Models
+1. **Data Collection:** Loading sales, inventory, and calendar datasets.
+2. **Data Preprocessing:** Handling missing values and preparing the datasets.
+3. **Exploratory Data Analysis:** Understanding sales patterns and distributions.
+4. **Feature Engineering:** Creating lag features, rolling averages, and date-related features.
+5. **Model Training:** Training and comparing different regression algorithms.
+6. **Hyperparameter Tuning:** Testing different Random Forest configurations.
+7. **Model Evaluation:** Evaluating performance using MAE, RMSE, and R².
+8. **Model Explainability:** Understanding feature contributions using Feature Importance and SHAP.
+9. **Model Saving:** Saving the trained model and encoder using Joblib.
+10. **API Development:** Creating prediction endpoints using FastAPI.
+11. **Frontend Development:** Building an interactive warehouse demand prediction interface.
 
-Four regression algorithms were implemented and compared.
+---
+
+## 6. Feature Engineering
+
+Feature engineering was performed to extract useful information from historical sales data.
+
+Important engineered features include:
+
+| Feature | Description |
+|---|---|
+| `sales_lag_1` | Sales recorded one day earlier |
+| `sales_lag_7` | Sales recorded seven days earlier |
+| `sales_lag_14` | Sales recorded fourteen days earlier |
+| `rolling_mean_7` | Average sales over the previous seven days |
+| `rolling_mean_14` | Average sales over the previous fourteen days |
+| `day` | Day of the month |
+| `month` | Month of the year |
+| `year` | Year of the record |
+| `day_of_week_num` | Numerical representation of the weekday |
+| `week_of_year` | Week number of the year |
+
+Additional features include product information, warehouse information, availability, selling price, discounts, and holiday-related information.
+
+The final future-safe model uses **30 input features**.
+
+The `total_orders` feature was excluded from the final model because it represents same-day information that may not be available when predicting future demand.
+
+---
+
+## 7. Machine Learning Models
+
+Four regression algorithms were trained and compared.
 
 1. Linear Regression
-2. Decision Tree Regression
-3. Random Forest Regression
-4. K-Nearest Neighbors (KNN) Regression
-
-**Final Model:** Random Forest Regressor
-
-The final model was selected after model comparison and hyperparameter experimentation.
-
-## Model Configuration
-
-| Parameter | Value |
-|---|---|
-| Algorithm | Random Forest Regressor |
-| Number of Estimators | 50 |
-| Maximum Depth | 15 |
-| Random State | 42 |
-| Input Features | 30 |
-| Prediction Target | Sales |
-
-The feature `total_orders` was excluded from the final model because it represents same-day information that may not be available when forecasting future demand.
-
-## Model Performance
+2. Decision Tree Regressor
+3. Random Forest Regressor
+4. K-Nearest Neighbors (KNN) Regressor
 
 ### Model Comparison
 
@@ -126,11 +153,40 @@ The feature `total_orders` was excluded from the final model because it represen
 | Linear Regression | 29.0047 | 85.5610 | 0.9482 |
 | Decision Tree | 31.0956 | 124.2654 | 0.8907 |
 | Random Forest | 25.5905 | 93.9033 | 0.9376 |
-| KNN Regression | 37.1400 | 112.5893 | 0.9103 |
+| KNN | 37.1400 | 112.5893 | 0.9103 |
 
-### Final Future-Safe Model Performance
+Random Forest performed best among the compared models based on MAE.
 
-Evaluated on the chronological held-out test dataset.
+---
+
+## 8. Hyperparameter Tuning
+
+Random Forest hyperparameters were tested to improve model performance.
+
+The following configurations were evaluated:
+
+| Number of Trees | Maximum Depth | MAE | RMSE | R² |
+|---:|---:|---:|---:|---:|
+| 50 | 15 | 25.3931 | 92.2353 | 0.9398 |
+| 100 | 15 | 25.3422 | 93.0386 | 0.9387 |
+| 100 | 10 | 25.8894 | 96.2761 | 0.9344 |
+| 50 | 10 | 25.9487 | 97.3676 | 0.9329 |
+
+The final future-safe configuration uses:
+
+- Algorithm: Random Forest Regressor
+- Number of estimators: 50
+- Maximum depth: 15
+- Random state: 42
+- Input features: 30
+
+---
+
+## 9. Model Performance
+
+The final future-safe Random Forest model was evaluated on a chronological held-out test set.
+
+### Final Test Results
 
 | Metric | Value |
 |---|---:|
@@ -140,7 +196,7 @@ Evaluated on the chronological held-out test dataset.
 
 ### Additional Validation
 
-A 10,000-row sample from the held-out test period was also evaluated.
+An additional sample of 10,000 records was evaluated from the existing held-out test period.
 
 | Metric | Value |
 |---|---:|
@@ -150,13 +206,23 @@ A 10,000-row sample from the held-out test period was also evaluated.
 
 **Note:** The additional validation sample comes from the existing held-out test period. It is not an independent external dataset.
 
-## Model Explainability
+### Understanding the Metrics
+
+1. **MAE (Mean Absolute Error):** Measures the average absolute difference between actual and predicted sales.
+2. **RMSE (Root Mean Squared Error):** Measures prediction error while giving greater weight to larger errors.
+3. **R² (Coefficient of Determination):** Measures how much variation in sales is explained by the model.
+
+Since this is a regression problem, classification accuracy is not an appropriate evaluation metric.
+
+---
+
+## 10. Model Explainability
 
 Two techniques were used to understand the model's predictions.
 
 ### 1. Feature Importance
 
-Random Forest feature importance identifies the features that contribute most to the model.
+Random Forest feature importance identifies which features contribute most to the model.
 
 The most influential features include:
 
@@ -166,55 +232,53 @@ The most influential features include:
 4. `rolling_mean_14`
 5. `sales_lag_14`
 
+The results indicate that historical sales patterns play an important role in predicting future demand.
+
 ![Feature Importance](feature_importance.png)
 
 ### 2. SHAP Summary Plot
 
 SHAP (SHapley Additive exPlanations) helps explain how individual features influence model predictions.
 
-The summary plot shows feature importance, feature values, and their impact on the model output.
+The summary plot displays:
+
+1. Features ranked by their impact on predictions.
+2. The distribution of SHAP values.
+3. How high and low feature values influence the model output.
 
 ![SHAP Summary Plot](shap_summary.png)
 
-## Web Application
+---
 
-The trained model is integrated into a web application using FastAPI and HTML, CSS, and JavaScript.
+## 11. Web Application
 
-### Demand Prediction
+An interactive web application was developed to make the trained model accessible through a user-friendly interface.
 
-Users can enter:
+### Main Features
 
-- Product and unique ID information.
-- Warehouse details.
-- Selling price and availability.
-- Historical sales values.
-- Rolling average values.
-- Discount information.
-- Product category information.
-- Calendar and holiday information.
+1. **Demand Prediction:** Enter product and warehouse information to predict sales demand.
+2. **Warehouse Dashboard:** Displays an overview of the dataset, warehouses, and model results.
+3. **Model Information:** Displays the final model configuration and evaluation metrics.
+4. **Historical Demand:** Accepts previous sales values and rolling averages.
+5. **Discount Information:** Allows users to enter discount-related values.
+6. **Category Information:** Includes product category details.
+7. **Calendar Information:** Includes holiday and warehouse calendar details.
+8. **Recent Predictions:** Displays previously generated predictions.
 
-The application generates predicted sales demand using the trained Random Forest model.
+### Application Screenshots
 
-### Dashboard
+The application includes the following sections:
 
-The dashboard displays:
+- Demand Prediction
+- Warehouse Dashboard
+- Model Information
+- About Project
 
-- Total products.
-- Active warehouses.
-- Model performance.
-- Number of model features.
-- Project dataset summary.
-- Warehouse information.
+The frontend communicates with the FastAPI backend to generate predictions using the saved Random Forest model.
 
-### Model Information
+---
 
-Displays the final model configuration and evaluation metrics.
-
-### Recent Predictions
-
-Displays recently generated demand predictions within the application.
-
-## Project Structure
+## 12. Project Structure
 
 ```text
 Smart-Warehouse-ML-Project/
@@ -223,126 +287,111 @@ Smart-Warehouse-ML-Project/
 │
 ├── main.py
 ├── frontend.html
+├── requirements.txt
 │
 ├── future_safe_random_forest.pkl
 ├── ordinal_encoder.pkl
 │
-├── inventory_demand_summary.csv
-├── mlflow_experiment_record.json
-│
 ├── feature_importance.png
 ├── shap_summary.png
 │
-├── requirements.txt
+├── inventory_demand_summary.csv
+├── mlflow_experiment_record.json
 │
 └── README.md
 ```
 
-## File Descriptions
+### File Description
 
-| File | Description |
+| File | Purpose |
 |---|---|
-| `ml_kaggle_notebook.ipynb` | Complete Machine Learning workflow |
-| `main.py` | FastAPI backend and prediction service |
-| `frontend.html` | Interactive web frontend |
-| `future_safe_random_forest.pkl` | Trained Random Forest model |
+| `ml_kaggle_notebook.ipynb` | Main machine learning workflow |
+| `main.py` | FastAPI backend |
+| `frontend.html` | Interactive web interface |
+| `requirements.txt` | Required Python libraries |
+| `future_safe_random_forest.pkl` | Saved trained Random Forest model |
 | `ordinal_encoder.pkl` | Saved categorical encoder |
+| `feature_importance.png` | Feature importance visualization |
+| `shap_summary.png` | SHAP summary visualization |
 | `inventory_demand_summary.csv` | Generated inventory demand summary |
 | `mlflow_experiment_record.json` | Saved experiment parameters and evaluation metrics |
-| `feature_importance.png` | Feature importance chart |
-| `shap_summary.png` | SHAP summary visualization |
-| `requirements.txt` | Required Python libraries |
+| `README.md` | Project documentation |
 
-## Installation
+---
 
-Clone the repository:
+## 13. Installation and Setup
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/urviadiva-tech/Smart-Warehouse-ML-Project.git
 ```
 
-Navigate to the project directory:
+### 2. Open the Project Folder
 
 ```bash
 cd Smart-Warehouse-ML-Project
 ```
 
-Create a virtual environment:
+### 3. Create a Virtual Environment (Recommended)
 
 ```bash
 python -m venv venv
 ```
 
-Activate the virtual environment on Windows:
+Activate it on Windows:
 
 ```bash
 venv\Scripts\activate
 ```
 
-Install dependencies:
+### 4. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Usage
-
-### 1. Start the FastAPI Backend
+### 5. Run the FastAPI Application
 
 ```bash
 uvicorn main:app --reload
 ```
 
-### 2. Access the API
-
-API URL:
+The API runs locally at:
 
 `http://127.0.0.1:8000`
 
-Interactive API documentation:
+Interactive API documentation is available at:
 
 `http://127.0.0.1:8000/docs`
 
-### 3. Open the Frontend
+### 6. Open the Frontend
 
-Open `frontend.html` in a browser.
+Open `frontend.html` in your web browser while the FastAPI server is running.
 
-Ensure that the FastAPI backend is running while using the prediction functionality.
+---
 
-## Results
+## 14. Important Notes
 
-The project successfully demonstrates an end-to-end Machine Learning demand forecasting workflow.
+1. The project uses the Rohlik Sales Forecasting Challenge dataset from Kaggle.
+2. The final model predicts sales demand, not actual stock-on-hand quantities.
+3. The project supports inventory planning through demand forecasting; it does not calculate exact reorder quantities or confirm actual stockouts.
+4. The final model excludes `total_orders` to avoid relying on same-day information for future predictions.
+5. The saved model and encoder are required by the API for generating predictions.
+6. The JSON experiment record stores model configuration and evaluation metrics. It does not represent a full MLflow tracking run.
+7. Predictions depend on providing input features in the expected format.
 
-Key results:
+---
 
-- Developed and compared four regression algorithms.
-- Selected Random Forest as the final prediction model.
-- Achieved an R² score of 0.9378 on the chronological held-out test set.
-- Used 30 future-safe input features.
-- Identified important demand-related features using Feature Importance and SHAP.
-- Saved the trained model and encoder using Joblib.
-- Integrated the model with FastAPI.
-- Developed an interactive frontend for generating demand predictions.
+## 15. Future Enhancements
 
-## Limitations
+1. Integrate real-time inventory and stock-on-hand data.
+2. Develop automated reorder recommendations.
+3. Add stockout risk prediction using actual inventory information.
+4. Explore advanced forecasting algorithms such as XGBoost and LightGBM.
+5. Deploy the application to a cloud platform.
+6. Integrate a database to store prediction history.
+7. Implement complete MLflow experiment tracking and model versioning.
 
-- The dataset does not provide actual stock-on-hand quantities.
-- The system predicts sales demand but does not calculate exact reorder quantities or detect actual stockouts.
-- The additional validation sample is drawn from the held-out test period.
-- Model performance depends on the quality and availability of input features.
-- The application currently runs locally and is not deployed as a production service.
-- Experiment information is saved in JSON format; full MLflow tracking has not been implemented.
-
-## Future Improvements
-
-- Integrate real-time warehouse inventory data.
-- Develop reorder quantity recommendations using actual stock levels and lead times.
-- Implement complete MLflow experiment tracking.
-- Deploy the application to a cloud platform.
-- Add automated model retraining.
-- Improve dashboard analytics and visualizations.
-- Evaluate the model on independent datasets.
-
-## Author
-**Urvi Adivarekar**
+---
 
