@@ -1,0 +1,11 @@
+{
+    "experiment_name": "Smart Warehouse Demand Forecasting",
+    "model": "Random Forest Regressor",
+    "n_estimators": 50,
+    "max_depth": 15,
+    "random_state": 42,
+    "features": 30,
+    "MAE": 25.278868657217494,
+    "RMSE": 89.70791850991023,
+    "R2": 0.9581500806236101
+}
